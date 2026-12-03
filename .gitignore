@@ -1,0 +1,46 @@
+# OS & Editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.cursor/
+.windsurf/
+.agents/
+.kiro/
+
+# Docs & build outputs
+AGENTS.md
+GEMINI.md
+**/AGENTS.md
+**/GEMINI.md
+**/SKILL.md
+README.md
+cover.png
+output/
+app/public/wp-content/plugins/custom-portfolio-showcase/bin/
+
+# Local (Flywheel) runtime & logs
+conf/
+logs/
+app/.envrc
+
+# WordPress Core & Uploads (track only custom theme & plugins)
+app/public/*
+!app/public/wp-content/
+
+app/public/wp-content/*
+!app/public/wp-content/themes/
+!app/public/wp-content/plugins/
+
+app/public/wp-content/themes/*
+!app/public/wp-content/themes/apk-theme/
+
+app/public/wp-content/plugins/*
+!app/public/wp-content/plugins/starter-elementor-addon/
+!app/public/wp-content/plugins/custom-portfolio-showcase/
+
+# Dependencies & CI-built outputs
+**/node_modules/
+**/vendor/
+app/public/wp-content/themes/apk-theme/dist/
+app/public/wp-content/plugins/custom-portfolio-showcase/build/

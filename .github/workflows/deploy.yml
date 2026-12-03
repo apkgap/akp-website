@@ -1,0 +1,85 @@
+name: Deploy to Production (FTP)
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  build-and-deploy:
+    name: Build & Deploy
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: app/public/wp-content/themes/apk-theme/package-lock.json
+
+      - name: Install & Build apk-theme
+        working-directory: app/public/wp-content/themes/apk-theme
+        run: |
+          npm ci
+          npm run build
+
+      - name: Deploy apk-theme via FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          local-dir: app/public/wp-content/themes/apk-theme/
+          server-dir: ${{ secrets.FTP_THEME_DIR }}
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/node_modules/**
+            **/vendor/**
+            src/**
+            package.json
+            package-lock.json
+            composer.json
+            composer.lock
+            phpcs.xml.dist
+            AGENTS.md
+            README.md
+            readme.txt
+
+      - name: Deploy starter-elementor-addon via FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          local-dir: app/public/wp-content/plugins/starter-elementor-addon/
+          server-dir: ${{ secrets.FTP_PLUGIN_DIR }}/starter-elementor-addon/
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/node_modules/**
+            AGENTS.md
+            README.md
+
+      - name: Deploy custom-portfolio-showcase via FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          local-dir: app/public/wp-content/plugins/custom-portfolio-showcase/
+          server-dir: ${{ secrets.FTP_PLUGIN_DIR }}/custom-portfolio-showcase/
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/node_modules/**
+            src/**
+            package.json
+            package-lock.json
+            AGENTS.md
+            README.md

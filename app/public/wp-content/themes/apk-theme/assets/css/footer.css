@@ -1,0 +1,127 @@
+.apk-theme-footer {
+	background: #fff;
+	color: #111;
+	border-top: 1px solid #111;
+}
+
+.apk-theme-footer__inner {
+	width: min(100% - 2.5rem, 76rem);
+	margin: 0 auto;
+	padding: 2.5rem 0 1.75rem;
+}
+
+.apk-theme-footer__grid {
+	display: grid;
+	gap: 2rem;
+	align-items: end;
+}
+
+.apk-theme-footer__eyebrow,
+.apk-theme-footer__title {
+	margin: 0 0 0.7rem;
+	font-size: 0.72rem;
+	font-weight: 600;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+	color: #111;
+}
+
+.apk-theme-footer__name {
+	display: none;
+}
+
+.apk-theme-footer__detail {
+	max-width: 22rem;
+	margin: 0;
+	font-size: 0.95rem;
+	line-height: 1.6;
+	color: #111;
+}
+
+.apk-theme-footer__social,
+.apk-theme-footer__details,
+.apk-theme-footer__menu {
+	display: flex;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.apk-theme-footer__social {
+	gap: 0.85rem;
+	margin-top: 1rem;
+}
+
+.apk-theme-footer__social-link {
+	display: inline-flex;
+	color: #111;
+	text-decoration: none;
+}
+
+.apk-theme-footer__social-link svg,
+.apk-theme-footer__detail-item svg {
+	width: 1.05rem;
+	height: 1.05rem;
+}
+
+.apk-theme-footer__details,
+.apk-theme-footer__menu {
+	flex-direction: column;
+	gap: 0.45rem;
+}
+
+.apk-theme-footer__detail-item {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+}
+
+.apk-theme-footer__detail-item a,
+.apk-theme-footer__menu a {
+	color: #111;
+	font-size: 0.95rem;
+	text-decoration: none;
+}
+
+.apk-theme-footer__detail-item a {
+	text-decoration: underline;
+	text-underline-offset: 0.22rem;
+}
+
+.apk-theme-footer__menu a {
+	font-size: 0.78rem;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+.apk-theme-footer__menu a:hover,
+.apk-theme-footer__social-link:hover {
+	opacity: 0.5;
+}
+
+.apk-theme-footer--copy-only .apk-theme-footer__copy {
+	margin-top: 0;
+}
+
+.apk-theme-footer__copy {
+	margin: 2rem 0 0;
+	font-size: 0.75rem;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: #111;
+}
+
+@media (min-width: 800px) {
+	.apk-theme-footer__grid {
+		grid-template-columns: 1.3fr 1fr auto;
+	}
+
+	.apk-theme-footer__works {
+		text-align: right;
+	}
+
+	.apk-theme-footer__menu {
+		align-items: flex-end;
+	}
+}

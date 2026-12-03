@@ -1,0 +1,227 @@
+.apk-theme-error {
+	--apk-theme-error-accent: #ea4f89;
+	--apk-theme-error-accent-dark: #c40072;
+	--apk-theme-error-ink: #1f1630;
+	--apk-theme-error-muted: #6b5878;
+	--apk-theme-error-card: rgba(255, 255, 255, 0.92);
+	--apk-theme-error-line: rgba(234, 79, 137, 0.18);
+	position: relative;
+	isolation: isolate;
+	display: flex;
+	align-items: center;
+	min-height: 72vh;
+	padding: 4.5rem 1.25rem;
+	overflow: hidden;
+	background:
+		radial-gradient(circle at 12% 18%, rgba(234, 79, 137, 0.22), transparent 32rem),
+		radial-gradient(circle at 88% 80%, rgba(142, 43, 175, 0.16), transparent 28rem),
+		linear-gradient(160deg, #fff8fb 0%, #f7f1fb 55%, #fff 100%);
+	color: var(--apk-theme-error-ink);
+}
+
+.dark .apk-theme-error {
+	--apk-theme-error-ink: #f8f1f6;
+	--apk-theme-error-muted: #c7b4c8;
+	--apk-theme-error-card: rgba(24, 16, 32, 0.88);
+	--apk-theme-error-line: rgba(234, 79, 137, 0.28);
+	background:
+		radial-gradient(circle at 12% 18%, rgba(234, 79, 137, 0.2), transparent 32rem),
+		radial-gradient(circle at 88% 80%, rgba(142, 43, 175, 0.22), transparent 28rem),
+		linear-gradient(160deg, #140f18 0%, #1b1222 55%, #120e16 100%);
+}
+
+.apk-theme-error__layout {
+	position: relative;
+	z-index: 1;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 1.5rem;
+	width: min(100%, 40rem);
+	margin: 0 auto;
+	text-align: center;
+}
+
+.apk-theme-error__code {
+	margin: 0;
+	font-size: clamp(6.5rem, 16vw, 11rem);
+	font-weight: 800;
+	line-height: 0.82;
+	letter-spacing: -0.07em;
+	color: transparent;
+	-webkit-text-stroke: 2px var(--apk-theme-error-accent);
+}
+
+.apk-theme-error__eyebrow {
+	margin: 0 0 0.75rem;
+	font-size: 0.78rem;
+	font-weight: 700;
+	letter-spacing: 0.22em;
+	text-transform: uppercase;
+	color: var(--apk-theme-error-accent-dark);
+}
+
+.dark .apk-theme-error__eyebrow {
+	color: #ff8fbe;
+}
+
+.apk-theme-error__status {
+	margin: 1rem auto 0;
+	max-width: 28rem;
+	font-size: 1.05rem;
+	line-height: 1.6;
+	color: var(--apk-theme-error-muted);
+}
+
+.apk-theme-error__card {
+	width: 100%;
+	padding: clamp(1.5rem, 3vw, 2.5rem);
+	border: 1px solid var(--apk-theme-error-line);
+	border-radius: 1.75rem;
+	background: var(--apk-theme-error-card);
+	box-shadow: 0 30px 70px -36px rgba(196, 0, 114, 0.45);
+	backdrop-filter: blur(16px);
+}
+
+.apk-theme-error__icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 3.25rem;
+	height: 3.25rem;
+	margin-bottom: 1.25rem;
+	border-radius: 1rem;
+	background: #fde3f1;
+	color: var(--apk-theme-error-accent-dark);
+}
+
+.dark .apk-theme-error__icon {
+	background: rgba(234, 79, 137, 0.16);
+	color: #ff8fbe;
+}
+
+.apk-theme-error__icon svg {
+	width: 1.5rem;
+	height: 1.5rem;
+}
+
+.apk-theme-error__title {
+	margin: 0 0 0.75rem;
+	font-size: clamp(1.7rem, 3vw, 2.35rem);
+	font-weight: 700;
+	line-height: 1.2;
+	letter-spacing: -0.03em;
+}
+
+.apk-theme-error__message {
+	margin: 0 auto;
+	max-width: 36rem;
+	font-size: 1.02rem;
+	line-height: 1.7;
+	color: var(--apk-theme-error-muted);
+}
+
+.apk-theme-error__search {
+	display: flex;
+	justify-content: center;
+	gap: 0.75rem;
+	width: min(100%, 32rem);
+	margin: 1.5rem auto 0;
+}
+
+.apk-theme-error__search-input {
+	flex: 1;
+	min-width: 0;
+	height: 3.1rem;
+	padding: 0 1rem;
+	border: 1px solid var(--apk-theme-error-line);
+	border-radius: 999px;
+	background: transparent;
+	color: inherit;
+	font: inherit;
+}
+
+.apk-theme-error__search-input:focus {
+	outline: 2px solid var(--apk-theme-error-accent);
+	outline-offset: 2px;
+}
+
+.apk-theme-error__actions {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 0.75rem;
+	margin-top: 1.75rem;
+}
+
+.apk-theme-error__button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.5rem;
+	min-height: 3rem;
+	padding: 0.7rem 1.2rem;
+	border-radius: 999px;
+	font-size: 0.95rem;
+	font-weight: 600;
+	line-height: 1;
+	text-decoration: none;
+}
+
+.apk-theme-error__button svg {
+	width: 1.05rem;
+	height: 1.05rem;
+}
+
+.apk-theme-error__button--primary {
+	background: var(--apk-theme-error-accent);
+	color: #fff;
+	box-shadow: 0 12px 24px -14px var(--apk-theme-error-accent-dark);
+}
+
+.apk-theme-error__button--primary:hover {
+	background: var(--apk-theme-error-accent-dark);
+	color: #fff;
+}
+
+.apk-theme-error__button--ghost {
+	border: 1px solid var(--apk-theme-error-line);
+	background: transparent;
+	color: var(--apk-theme-error-ink);
+}
+
+.apk-theme-error__button--ghost:hover {
+	border-color: var(--apk-theme-error-accent);
+	color: var(--apk-theme-error-accent-dark);
+}
+
+.apk-theme-is-error .wp-block-columns.alignwide.is-layout-flex,
+.apk-theme-is-error .wp-block-columns.wp-block-columns-is-layout-flex,
+.apk-theme-is-error .wp-container-core-columns-is-layout-b7f6f8cb {
+	justify-content: center;
+	margin-left: auto;
+	margin-right: auto;
+	text-align: center;
+}
+
+.apk-theme-is-error .wp-block-columns.alignwide.is-layout-flex > .wp-block-column,
+.apk-theme-is-error .wp-block-columns.wp-block-columns-is-layout-flex > .wp-block-column,
+.apk-theme-is-error .wp-container-core-columns-is-layout-b7f6f8cb > .wp-block-column,
+.apk-theme-is-error .wp-block-columns.alignwide.is-layout-flex a,
+.apk-theme-is-error .wp-block-columns.wp-block-columns-is-layout-flex a,
+.apk-theme-is-error .wp-container-core-columns-is-layout-b7f6f8cb a {
+	text-align: center;
+}
+
+@media (max-width: 640px) {
+	.apk-theme-error__search,
+	.apk-theme-error__actions {
+		flex-direction: column;
+	}
+
+	.apk-theme-error__button,
+	.apk-theme-error__search-input,
+	.apk-theme-error__search .apk-theme-error__button {
+		width: 100%;
+	}
+}

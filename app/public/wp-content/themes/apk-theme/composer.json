@@ -1,0 +1,40 @@
+{
+    "name": "apkgap/apk-theme",
+    "type": "wordpress-theme",
+    "description": "apk-theme. Credit: derived from https://github.com/apkgap/rules-md",
+    "keywords": [
+        "WordPress",
+        "Themes"
+    ],
+    "homepage": "https://github.com/apkgap/rules-md",
+    "license": "GPL-2.0-or-later",
+    "authors": [
+        {
+            "name": "apkgap",
+            "homepage": "https://github.com/apkgap"
+        }
+    ],
+    "require": {
+        "php": ">=7.4"
+    },
+    "require-dev": {
+        "dealerdirect/phpcodesniffer-composer-installer": "^0.7.0",
+        "wptrt/wpthemereview": "^0.2.1",
+        "php-parallel-lint/php-parallel-lint": "^1.2.0",
+        "wp-cli/i18n-command": "^2.2.5"
+    },
+    "autoload": {
+        "psr-4": {
+            "ApkTheme\\": "inc/"
+        }
+    },
+    "scripts": {
+        "lint:wpcs": "@php ./vendor/squizlabs/php_codesniffer/bin/phpcs",
+        "lint:php": "@php ./vendor/bin/parallel-lint --exclude .git --exclude vendor .",
+        "make-pot": "wp i18n make-pot . languages/apk-theme.pot"
+    },
+    "support": {
+        "issues": "https://github.com/apkgap/rules-md/issues",
+        "source": "https://github.com/apkgap/rules-md"
+    }
+}
